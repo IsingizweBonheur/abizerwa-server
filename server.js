@@ -55,11 +55,11 @@ app.post("/api/admin/signup", (req, res) => {
   db.query(checkAdmin, [email], (err, results) => {
     if (err) {
       console.error("❌ Database error:", err);
-      return res.status(500).json({ message: "Ikosa mu kureba admin!" });
+      return res.status(500).json({ message: "Access Denied" });
     }
 
     if (results.length > 0) {
-      return res.status(400).json({ message: "Admin account ishashuye!" });
+      return res.status(400).json({ message: "Admin account Already exist" });
     }
 
     // Hash password
@@ -350,7 +350,7 @@ app.put("/api/admin/user/:id", verifyAdmin, (req, res) => {
     });
   });
 });
-
+// DELETE USER 
 // ADMIN LOGOUT
 app.post("/api/admin/logout", (req, res) => {
   const sessionId = req.header('X-Session-ID');
